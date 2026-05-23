@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  * {
+    @apply border-slate-700;
+  }
+  
+  body {
+    @apply bg-black text-white;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  /* Football Card */
+  .football-card {
+    @apply relative bg-gradient-to-br from-green-950/40 to-emerald-950/40 backdrop-blur-xl border-2 border-green-500/30 rounded-2xl overflow-hidden;
+  }
+  
+  .football-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent pointer-events-none;
+  }
+  
+  /* Stadium Card */
+  .stadium-card {
+    @apply relative bg-black/60 backdrop-blur-2xl border-2 border-yellow-500/30 rounded-xl overflow-hidden;
+    box-shadow: 0 0 30px rgba(234, 179, 8, 0.1), inset 0 0 60px rgba(34, 197, 94, 0.05);
+  }
+  
+  /* Premium Button Football */
+  .btn-football {
+    @apply relative overflow-hidden bg-gradient-to-r from-green-600 via-green-500 to-emerald-500 text-white font-black py-4 px-8 rounded-xl uppercase tracking-wider;
+    box-shadow: 0 10px 40px rgba(34, 197, 94, 0.4), 0 0 20px rgba(34, 197, 94, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-football:hover {
+    @apply scale-105;
+    box-shadow: 0 15px 60px rgba(34, 197, 94, 0.6), 0 0 40px rgba(34, 197, 94, 0.4);
+  }
+  
+  .btn-football::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-yellow-400/0 via-yellow-400/30 to-yellow-400/0;
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  
+  .btn-football:hover::before {
+    transform: translateX(100%);
+  }
+  
+  /* Pitch Pattern */
+  .pitch-pattern {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        rgba(34, 197, 94, 0.03) 0px,
+        transparent 2px,
+        transparent 50px,
+        rgba(34, 197, 94, 0.03) 52px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.03) 0px,
+        transparent 2px,
+        transparent 50px,
+        rgba(34, 197, 94, 0.03) 52px
+      );
+  }
+  
+  /* Stadium Lights */
+  .stadium-lights {
+    @apply absolute inset-0 pointer-events-none;
+    background: 
+      radial-gradient(ellipse 800px 400px at 20% 0%, rgba(234, 179, 8, 0.15), transparent),
+      radial-gradient(ellipse 800px 400px at 80% 0%, rgba(34, 197, 94, 0.15), transparent);
+  }
+  
+  /* Score Display */
+  .score-display {
+    @apply font-bold text-5xl;
+    font-family: 'Bebas Neue', sans-serif;
+    text-shadow: 
+      0 0 10px rgba(234, 179, 8, 0.5),
+      0 0 20px rgba(234, 179, 8, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.8);
+  }
+}
+
+@layer utilities {
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+  .delay-700 {
+    animation-delay: 700ms;
+  }
+  .delay-1000 {
+    animation-delay: 1000ms;
+  }
+  
+  /* Football Glow */
+  .glow-green {
+    box-shadow: 
+      0 0 20px rgba(34, 197, 94, 0.4),
+      0 0 40px rgba(34, 197, 94, 0.2),
+      0 0 60px rgba(34, 197, 94, 0.1);
+  }
+  
+  .glow-yellow {
+    box-shadow: 
+      0 0 20px rgba(234, 179, 8, 0.4),
+      0 0 40px rgba(234, 179, 8, 0.2),
+      0 0 60px rgba(234, 179, 8, 0.1);
+  }
+  
+  /* Text Effects */
+  .text-glow-green {
+    text-shadow: 
+      0 0 10px rgba(34, 197, 94, 0.8),
+      0 0 20px rgba(34, 197, 94, 0.4),
+      0 0 30px rgba(34, 197, 94, 0.2);
+  }
+  
+  .text-glow-yellow {
+    text-shadow: 
+      0 0 10px rgba(234, 179, 8, 0.8),
+      0 0 20px rgba(234, 179, 8, 0.4),
+      0 0 30px rgba(234, 179, 8, 0.2);
+  }
+  
+  /* Stripe Animation */
+  @keyframes stripe-slide {
+    0% { background-position: 0% 0; }
+    100% { background-position: 100% 0; }
+  }
+  
+  .stripe-animate {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(34, 197, 94, 0.1) 10px,
+      rgba(34, 197, 94, 0.1) 20px
+    );
+    background-size: 200% 100%;
+    animation: stripe-slide 20s linear infinite;
+  }
+  
+  /* Pulse Green */
+  @keyframes pulse-green {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+    }
+  }
+  
+  .pulse-green {
+    animation: pulse-green 2s ease-in-out infinite;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500;
+  }
+
+  /* Football Field Pattern */
+  .field-pattern {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        transparent 1px,
+        transparent 40px,
+        rgba(255, 255, 255, 0.03) 41px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        transparent 1px,
+        transparent 40px,
+        rgba(255, 255, 255, 0.03) 41px
+      );
+  }
+
+  /* Neon Glow */
+  .neon-glow {
+    box-shadow: 
+      0 0 20px rgba(34, 197, 94, 0.3),
+      0 0 40px rgba(34, 197, 94, 0.2),
+      0 0 60px rgba(34, 197, 94, 0.1);
+  }
+
+  .neon-glow-yellow {
+    box-shadow: 
+      0 0 20px rgba(234, 179, 8, 0.4),
+      0 0 40px rgba(234, 179, 8, 0.2),
+      0 0 60px rgba(234, 179, 8, 0.1);
+  }
+
+  /* Card 3D */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-3d:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+  }
+
+  /* Shine Effect */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  .shine:hover::before {
+    left: 100%;
+  }
+
+  /* Scan Lines */
+  .scan-lines {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        transparent 1px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.05) 3px
+      );
+  }
+
+  /* Animated Gradient */
+  .animated-gradient {
+    background: linear-gradient(
+      -45deg,
+      #10b981,
+      #059669,
+      #047857,
+      #065f46
+    );
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Pulse Animation */
+  .pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Float Animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Glow Text */
+  .glow-text {
+    text-shadow:
+      0 0 10px rgba(34, 197, 94, 0.5),
+      0 0 20px rgba(34, 197, 94, 0.3),
+      0 0 30px rgba(34, 197, 94, 0.2);
+  }
+
+  /* Glass Morphism Enhanced */
+  .glass-morph {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Stadium Lights */
+  .stadium-light {
+    background: radial-gradient(
+      ellipse at top,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 70%
+    );
+  }
+}
